@@ -1,101 +1,179 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { MobileTopBar } from "@/components/MobileTopBar";
+import { BottomTabs } from "@/components/BottomTabs";
+import { Stripes3Black } from "@/components/Stripes3Black";
+import { Hamburger } from "@/components/Hamburger";
+import { Bell } from "@/components/Bell";
+import { WORKOUTS, PROGRAM } from "@/lib/mock-data";
+
+export default function HomePage() {
+  const router = useRouter();
+  const [hover, setHover] = useState<number | null>(null);
+
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+    <div className="forge">
+      <MobileTopBar
+        left={<Hamburger />}
+        title="PROHYROX"
+        right={
+          <button
+            onClick={() => router.push("/notificacoes")}
+            aria-label="Notificações"
+            style={{
+              background: "transparent",
+              border: "none",
+              padding: 0,
+              display: "inline-flex",
+              alignItems: "center",
+              cursor: "pointer",
+              color: "#000",
+              fontFamily: "inherit",
+            }}
+          >
+            <Bell size={20} />
+          </button>
+        }
+      />
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      <div className="screen-body">
+        <div className="screen-scroll">
+          {/* Monumental header */}
+          <div className="monu">
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                marginBottom: 14,
+              }}
+            >
+              <div className="label-micro kicker" style={{ margin: 0 }}>
+                PROTOCOLO ATIVO
+              </div>
+              <button
+                onClick={() => router.push("/historico")}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 6,
+                  border: "1px solid #000",
+                  background: "transparent",
+                  padding: "6px 10px",
+                  fontSize: 9,
+                  fontWeight: 700,
+                  letterSpacing: "0.2em",
+                  textTransform: "uppercase",
+                  fontFamily: "inherit",
+                  cursor: "pointer",
+                }}
+              >
+                HISTÓRICO
+                <span className="chev2" style={{ fontSize: 12 }}>
+                  »
+                </span>
+              </button>
+            </div>
+            <div className="display display-text">
+              {PROGRAM.name}
+              <br />/ {PROGRAM.edition}
+            </div>
+            <div className="sub">
+              SEMANA {String(PROGRAM.weekCurrent).padStart(2, "0")} DE{" "}
+              {String(PROGRAM.weekTotal).padStart(2, "0")} · MESO {PROGRAM.meso}
+            </div>
+          </div>
+
+          <Stripes3Black style={{ margin: "0 16px 16px" }} />
+
+          {/* Protocol progress + workout counter */}
+          <div style={{ padding: "0 16px 18px" }}>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "baseline",
+                justifyContent: "space-between",
+                gap: 12,
+                marginBottom: 10,
+              }}
+            >
+              <div className="label-meta" style={{ flex: "0 0 auto" }}>
+                PROGRESSO DO PROTOCOLO
+              </div>
+              <div
+                className="mono"
+                style={{
+                  fontSize: 11,
+                  fontWeight: 700,
+                  letterSpacing: "0.06em",
+                }}
+              >
+                {String(PROGRAM.workoutsDone).padStart(2, "0")} /{" "}
+                {PROGRAM.workoutsTotal} TREINOS
+              </div>
+            </div>
+            <div
+              style={{ display: "flex", alignItems: "center", gap: 12 }}
+            >
+              <div
+                className="bar-aderencia-track"
+                style={{ flex: "1 1 auto" }}
+              >
+                <div
+                  className="bar-aderencia-fill"
+                  style={{ width: `${PROGRAM.progressPct}%` }}
+                />
+              </div>
+              <div
+                className="mono"
+                style={{ fontSize: 11, fontWeight: 700 }}
+              >
+                {PROGRAM.progressPct}%
+              </div>
+            </div>
+          </div>
+
+          {/* Workouts list */}
+          <div className="list" style={{ borderTop: "1px solid #000" }}>
+            {WORKOUTS.map((w, i) => (
+              <div
+                key={w.letter}
+                className={
+                  "row-train row-zebra " + (hover === i ? "is-hover-light" : "")
+                }
+                onMouseEnter={() => setHover(i)}
+                onMouseLeave={() => setHover(null)}
+                onClick={() => router.push(`/treino/${w.letter}`)}
+              >
+                <div className="letter">{w.letter}</div>
+                <div>
+                  <div className="name">
+                    TREINO {w.letter} · {w.name}
+                  </div>
+                  <div className="meta">
+                    {w.count} EX · {w.dur}
+                  </div>
+                </div>
+                <div>
+                  {w.status === "HOJE" && (
+                    <span className="badge is-solid">HOJE</span>
+                  )}
+                  {w.status === "CONCLUÍDO" && (
+                    <span className="badge">✓ FEITO</span>
+                  )}
+                </div>
+                <div className="chev-r">»</div>
+              </div>
+            ))}
+          </div>
+
+          <div style={{ height: 24 }} />
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      </div>
+
+      <BottomTabs active="treino" />
     </div>
   );
 }
