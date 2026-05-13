@@ -7,6 +7,7 @@ import { BottomTabs } from "@/components/BottomTabs";
 import { Stripes3Black } from "@/components/Stripes3Black";
 import { Hamburger } from "@/components/Hamburger";
 import { Bell } from "@/components/Bell";
+import { ProhyroxWordmark } from "@/components/ProhyroxWordmark";
 import { WORKOUTS, PROGRAM } from "@/lib/mock-data";
 
 export default function HomePage() {
@@ -17,7 +18,7 @@ export default function HomePage() {
     <div className="forge">
       <MobileTopBar
         left={<Hamburger />}
-        title="PROHYROX"
+        title={<ProhyroxWordmark size="topbar" />}
         right={
           <button
             onClick={() => router.push("/notificacoes")}

@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#000000"/>
-  <g fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-weight="900" font-stretch="75%" text-anchor="middle">
-    <text x="256" y="220" font-size="120" letter-spacing="6">PRO</text>
-    <text x="256" y="350" font-size="120" letter-spacing="6">HYROX</text>
-  </g>
-  <g stroke="#ffffff" stroke-width="6">
-    <line x1="48" y1="430" x2="464" y2="430"/>
-    <line x1="48" y1="448" x2="464" y2="448"/>
-    <line x1="48" y1="466" x2="464" y2="466"/>
+  <defs>
+    <clipPath id="bg">
+      <rect width="512" height="512" rx="80" ry="80"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#bg)">
+    <rect width="512" height="512" fill="#000000"/>
+    <circle cx="256" cy="256" r="150" fill="none" stroke="#ffffff" stroke-width="78"/>
+    <line x1="-20" y1="532" x2="532" y2="-20" stroke="#ffffff" stroke-width="58"/>
   </g>
 </svg>

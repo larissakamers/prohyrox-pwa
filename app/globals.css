@@ -306,6 +306,49 @@ body {
   background: var(--bg);
 }
 .topbar-title { font-size: 11px; font-weight: 800; letter-spacing: 0.25em; text-transform: uppercase; }
+
+/* ============================================================
+   Prohyrox wordmark — letterform com o O de HYROX
+   atravessado por uma faixa diagonal, espelhando o ícone do app.
+   Cor herda de `currentColor`, então funciona em qualquer fundo.
+   ============================================================ */
+.prohyrox-wm {
+  font-weight: 900;
+  font-stretch: 75%;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+  white-space: nowrap;
+}
+.prohyrox-wm--topbar { font-size: 12px; }
+.prohyrox-wm--display { font-size: 44px; letter-spacing: 0.04em; }
+
+.prohyrox-wm__o {
+  display: inline-block;
+  position: relative;
+}
+.prohyrox-wm__o--cut {
+  /* Acomoda a faixa que escapa do glyph */
+  overflow: visible;
+}
+.prohyrox-wm__cut {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  /* Faixa mais larga que o O pra "atravessá-lo" */
+  width: 1.4em;
+  height: 0.16em;
+  transform: translate(-50%, -50%) rotate(-32deg);
+  background: currentColor;
+  pointer-events: none;
+}
+/* No tamanho display a faixa fica visualmente mais pesada (proporção do ícone) */
+.prohyrox-wm--display .prohyrox-wm__cut {
+  height: 0.18em;
+  width: 1.5em;
+}
 .topbar-mono { font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
 .topbar-side {
   width: 56px; display: flex; align-items: center;
