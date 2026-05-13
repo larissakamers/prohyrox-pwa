@@ -1,6 +1,6 @@
 "use client";
 
-import { ReactNode, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { MobileTopBar } from "@/components/MobileTopBar";
 import { Stripes3Black } from "@/components/Stripes3Black";
 

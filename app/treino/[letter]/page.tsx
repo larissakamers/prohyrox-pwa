@@ -31,7 +31,6 @@ export default function ExercisePage() {
   const currentExercise = exercises[exerciseIdx];
 
   const [currentSet, setCurrentSet] = useState(0);
-  const [currentRep, setCurrentRep] = useState(0);
   const [mode, setMode] = useState<"active" | "rest">("active");
   const [editing, setEditing] = useState<{
     row: number | null;
@@ -43,12 +42,12 @@ export default function ExercisePage() {
 
   // When the user navigates to a different exercise, reset all per-exercise state.
   useEffect(() => {
-    setSets(defaultSetsForExercise(currentExercise));
+    const ex = exercises[exerciseIdx];
+    setSets(defaultSetsForExercise(ex));
     setCurrentSet(0);
-    setCurrentRep(0);
     setEditing({ row: null, field: null });
     setMode("active");
-  }, [currentExercise.id]);
+  }, [exerciseIdx, exercises]);
 
   function adjust(row: number, field: "kg" | "reps", delta: number) {
     setSets((prev) =>
@@ -76,7 +75,6 @@ export default function ExercisePage() {
         return;
       }
       setCurrentSet(nextSet);
-      setCurrentRep(0);
     }
     setMode(newMode);
   }
@@ -303,8 +301,6 @@ export default function ExercisePage() {
         exerciseIdx={exerciseIdx}
         onExerciseChange={setExerciseIdx}
         currentSet={currentSet}
-        currentRep={currentRep}
-        onRepChange={setCurrentRep}
         mode={mode}
         onModeChange={handleModeChange}
         onGiveUp={giveUp}

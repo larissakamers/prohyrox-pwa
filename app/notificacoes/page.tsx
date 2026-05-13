@@ -18,7 +18,7 @@ export default function NotificationsPage() {
       : NOTIFICATIONS.filter((n) => n.cat === filter);
 
   const unreadCount = NOTIFICATIONS.filter(
-    (n, i) => n.unread && !readMap[NOTIFICATIONS.indexOf(n)]
+    (n) => n.unread && !readMap[NOTIFICATIONS.indexOf(n)]
   ).length;
 
   function markAllAsRead() {
@@ -61,7 +61,7 @@ export default function NotificationsPage() {
         </div>
 
         <div className="screen-scroll">
-          {filtered.map((n, i) => {
+          {filtered.map((n) => {
             const idx = NOTIFICATIONS.indexOf(n);
             const isRead = readMap[idx] || !n.unread;
             return (

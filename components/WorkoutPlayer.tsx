@@ -11,8 +11,6 @@ export type WorkoutPlayerProps = {
   exerciseIdx: number;
   onExerciseChange: (idx: number) => void;
   currentSet: number; // 0-indexed
-  currentRep: number;
-  onRepChange: (rep: number) => void;
   mode: Mode;
   onModeChange: (mode: Mode) => void;
   /** Called after the user confirms they want to give up the workout. */
@@ -34,8 +32,6 @@ export function WorkoutPlayer({
   exerciseIdx,
   onExerciseChange,
   currentSet,
-  currentRep,
-  onRepChange,
   mode,
   onModeChange,
   onGiveUp,
