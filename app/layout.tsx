@@ -27,7 +27,13 @@ export const metadata: Metadata = {
     title: "Prohyrox",
   },
   formatDetection: { telephone: false },
-  icons: { icon: "/icon.svg", apple: "/icon.svg" },
+  icons: {
+    icon: [
+      { url: "/icon.svg?v=2", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    apple: "/icon.svg?v=2",
+  },
 };
 
 export const viewport: Viewport = {
